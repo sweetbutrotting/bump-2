@@ -86,7 +86,7 @@ local T = {
 	White       = Color3.fromRGB(255, 253, 249),
 }
 
--- ─── ACCENT REGISTRY (doi Accent Color -> cap nhat moi thanh phan) ───
+-- ─── ACCENT REGISTRY  ───
 local accentFns = {}
 local function onAccent(fn) table.insert(accentFns, fn); return fn end
 local function fireAccent()
@@ -566,7 +566,7 @@ track(UIS.InputBegan:Connect(function(inp, gpe)
 		if k == Enum.KeyCode.Escape then stopListening(); return end
 		if k == Enum.KeyCode.Backspace or k == Enum.KeyCode.Delete then
 			listening = nil
-			b.SetKey(b.Opts.Required and b.Default or nil) -- bind bat buoc: dat lai mac dinh
+			b.SetKey(b.Opts.Required and b.Default or nil) 
 			return
 		end
 		for _, o in ipairs(binds) do
@@ -654,7 +654,7 @@ local function addToggle(parent, labelText, default, onChange, bind)
 		closeActiveDropdown(); api.Set(not state)
 	end)
 
-	-- Keybind (tuy chon) - tao SAU nut hit de nam tren cung va nhan duoc click
+	-- Keybind 
 	if bind then
 		local o = (type(bind) == "table") and bind or {}
 		api.Bind = makeKeybind(row, UDim2.new(1,-(42 + 6 + KB_PILL_W),0.5,-9), o.Key, {
@@ -669,7 +669,7 @@ local function addToggle(parent, labelText, default, onChange, bind)
 	return row, api
 end
 
--- Slider (co o nhap so)
+-- Slider 
 local function addSlider(parent, labelText, minV, maxV, default, decimals, onChange)
 	decimals = decimals or 0
 	local mult  = 10^decimals
